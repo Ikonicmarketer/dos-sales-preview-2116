@@ -1,0 +1,853 @@
+/* checkout-cards-a.css: copy of checkout-highend-a.css (untouched original) plus pricing-card Option A. */
+/* Checkout high-end Option A: Clear glass on a soft aura. Unpublished mockup (Hugh, Dec 15 2026). Own CSS; dos.css untouched. No JS. */
+
+/* white backdrop on this option only */
+:root{--ivory:#FFFFFF;--bar:rgba(255,255,255,.72);--card:#FFFFFF}
+@media (prefers-color-scheme:light){:root{--ivory:#FFFFFF}}
+body{background:#FFFFFF;position:relative}
+.co{position:relative;isolation:isolate}
+/* glass tokens, from strategy-glass-1120/clear.css light values */
+:root{--g-blur:saturate(150%) blur(14px);--g-fill:rgba(255,255,255,.28);--g-edge:rgba(29,29,31,.12);
+--g-sheen:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,0) 35%);
+--g-shadow:inset 0 1px 0 #fff,0 22px 44px -28px rgba(0,0,0,.22)}
+.glass{position:relative;border:1px solid var(--g-edge);background:var(--g-fill);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-shadow)}
+/* heading gradient, unchanged from checkout-gradient-1754 */
+.co h1#h-checkout{background:linear-gradient(100deg,#1D1D1F 0%,#1D1D1F 34%,#3B2088 54%,#5811FB 76%,#7A46FC 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:600;line-height:1.05;letter-spacing:-.025em;padding-bottom:.06em;width:fit-content}
+.inc-more{margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(29,29,31,.1);font-size:15px;line-height:1.4;font-weight:600;letter-spacing:-.01em;color:#1D1D1F}
+/* plan cards: one shape */
+.card .tiles{gap:14px;align-items:stretch;margin-top:22px}
+.card .tile{position:relative;display:flex;flex-direction:column;border-radius:20px;padding:52px 18px 18px;min-height:176px;overflow:visible;transition:transform .2s,box-shadow .2s}
+.card .tile .amt{font-weight:600;letter-spacing:-.03em;font-size:30px}
+.card .tile .amt small{font-weight:500;letter-spacing:-.005em}
+.card .tile .meta{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.card .tile .per{display:block;margin:0;font-size:14px;white-space:nowrap}
+.card .tile .sv{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:auto}
+.card .tile .save{display:inline-block;margin:0;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;line-height:1.35}
+.card .tile .mo{font-size:13px;font-weight:500;white-space:nowrap}
+.card .tile .pop{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:2;font-size:12px;font-weight:600;line-height:1;padding:7px 12px;border-radius:999px;color:#FFFFFF;background:linear-gradient(100deg,#3B2088 0%,#5811FB 70%,#6E3BF0 100%);box-shadow:0 0 0 3px #FFFFFF,0 6px 14px -6px rgba(59,32,136,.5)}
+.card .tile input{border-width:1.5px}
+.card .tile input:focus-visible{outline:2px solid #5811FB;outline-offset:3px}
+@media (min-width:768px){.card .tile.t-month{justify-content:flex-start}}
+/* pay button (base, overridden below) */
+.card .btn.block{min-height:54px;font-size:17px;color:#FFFFFF;background:linear-gradient(100deg,#7D4BFC 0%,#6E3BF0 50%,#5811FB 100%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 26px -12px rgba(88,17,251,.6)}
+.card .btn.block:hover{filter:brightness(1.05)}
+@media (max-width:767px){
+ .co h1#h-checkout{font-size:34px;line-height:1.06}
+ .card .tiles{gap:14px;padding-top:8px;margin-top:18px}
+ .card .tile{min-height:0;padding:16px 16px 16px 52px;border-radius:18px}
+ .card .tile .amt{font-size:25px}
+ .card .tile .meta{gap:8px}
+ .card .tile .per{white-space:normal}
+ .card .tile input{top:22px;margin-top:0}
+ .card .tile .pop{left:auto;right:14px;transform:none;top:-11px}
+}
+@media (prefers-reduced-transparency:reduce){.glass,.card .tile{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* soft lavender aura so the clear glass has something to read against */
+.co::before{content:"";position:absolute;z-index:-1;inset:-40px 0 0 0;pointer-events:none;
+background:radial-gradient(600px 420px at 18% 30%,rgba(122,70,252,.16),rgba(122,70,252,0) 70%),radial-gradient(520px 420px at 82% 22%,rgba(88,17,251,.12),rgba(88,17,251,0) 70%),radial-gradient(700px 380px at 50% 92%,rgba(185,155,255,.18),rgba(185,155,255,0) 70%)}
+/* form card, included card, summary: clear glass */
+.co .card{border:1px solid var(--g-edge);background:rgba(255,255,255,.55);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-shadow);border-radius:26px}
+.co .summary{background:rgba(255,255,255,.5);color:#1D1D1F;border:1px solid var(--g-edge);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-shadow)}
+.co .summary .eyebrow{color:#5B5B60}.co .summary .price>span,.co .summary p.m{color:#4A4A4F}
+.co .mbar{background:rgba(255,255,255,.55);color:#1D1D1F;border:1px solid var(--g-edge);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-shadow)}
+/* plan tiles: same glass shape, purple grade by value */
+.card .tile{border:1px solid rgba(29,29,31,.12);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:inset 0 1px 0 #fff,0 18px 36px -26px rgba(29,29,31,.28);color:#1D1D1F}
+.card .tile .amt,.card .tile .amt small{color:#1D1D1F}
+.card .tile .per{color:#4A4A4F}
+.card .tile input{border-color:#7B7B80;background:rgba(255,255,255,.7)}
+.card .tile.t-month{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(250,248,255,.7))}
+.card .tile.t-quarter{background:linear-gradient(180deg,rgba(247,243,255,.95),rgba(236,228,255,.8)) padding-box,linear-gradient(140deg,#1D1D1F 0%,#3B2088 38%,#5811FB 70%,#7A46FC 100%) border-box;border:2px solid transparent;
+transform:translateY(-6px);box-shadow:inset 0 1px 0 #fff,0 28px 48px -24px rgba(59,32,136,.45),0 4px 10px -4px rgba(59,32,136,.15)}
+.card .tile.t-year{background:linear-gradient(180deg,rgba(232,222,255,.95),rgba(214,197,255,.85));border-color:rgba(59,32,136,.28)}
+.card .tile .save{color:#3B2088;background:rgba(255,255,255,.85);border:1px solid rgba(88,17,251,.22)}
+.card .tile .mo{color:#3B2088}
+/* selected */
+.card .tile:has(input:checked){box-shadow:0 0 0 2px #5811FB,inset 0 1px 0 #fff,0 22px 40px -24px rgba(88,17,251,.5)}
+.card .tile.t-quarter:has(input:checked){box-shadow:0 0 0 3px #FFFFFF,0 0 0 5px #5811FB,0 28px 48px -24px rgba(59,32,136,.5)}
+.card .tile input:checked{border-color:#5811FB;background:#5811FB;box-shadow:inset 0 0 0 4px #FFFFFF}
+@media (max-width:767px){.card .tile.t-quarter{transform:none}}
+
+
+/* desktop: keep price and term on one line */
+@media (min-width:768px){.card .tile .amt{font-size:27px;white-space:nowrap}.card .tile .amt small{font-size:13px}}
+
+/* Option A pay button: light to purple, slight gradient, deep purple label (Astra stops, last stop deepened) */
+.card .btn.block{color:#2A1868;background:linear-gradient(100deg,#F3EEFF 0%,#DECEFF 48%,#B89CFE 100%);border:1px solid rgba(88,17,251,.22);
+box-shadow:inset 0 1px 0 #FFFFFF,0 12px 26px -14px rgba(88,17,251,.55)}
+/* Astra yearly tint */
+.card .tile.t-year{background:linear-gradient(145deg,rgba(214,197,255,.95),rgba(190,165,252,.85))}
+
+/* contrast fix: secondary text on the richest tint */
+.card .tile.t-year .per{color:#2E2E33}
+
+/* ===== Pricing-card layout (Hugh, Dec 15 2026, 7:50 PM MT). Built from GPT-6.3 Astra session 01a27cb3-f1cb-79d0-95d3-33ce86f391c9. Unpublished. No JS. ===== */
+.co .top{max-width:720px}
+.co .top .stepper{margin-top:20px}
+.plan-sec{margin:44px auto 56px;text-align:center}
+.plan-sec h2{font-size:34px;font-weight:600;letter-spacing:-.025em;line-height:1.1;color:#1D1D1F;margin:0}
+.plan-sec .hint{margin:10px 0 0;color:#4A4A4F;font-size:17px}
+.plans{border:0;margin:0 auto;padding:0;min-width:0;display:flex;gap:22px;max-width:1010px;text-align:left}
+.plans .tile{--muted:#5C566B;--edge:rgba(29,29,31,.12);position:relative;display:flex;flex-direction:column;flex:1 1 0;min-width:0;gap:0;margin:0;padding:34px 28px 28px;border-radius:28px;border:1px solid var(--edge);color:#1D1D1F;background:linear-gradient(160deg,rgba(255,255,255,.86) 0%,rgba(248,246,255,.72) 100%);-webkit-backdrop-filter:saturate(150%) blur(14px);backdrop-filter:saturate(150%) blur(14px);box-shadow:inset 0 1px 0 #fff,0 22px 44px -30px rgba(29,29,31,.32);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.plans .tile input{appearance:none;-webkit-appearance:none;position:absolute;top:34px;right:26px;width:22px;height:22px;margin:0;border:1.5px solid #7B7B80;border-radius:50%;background:rgba(255,255,255,.8);cursor:pointer}
+.plans .tile input:checked{border-color:#5811FB;background:#5811FB;box-shadow:inset 0 0 0 4px #fff}
+.plans .tile input:focus-visible{outline:3px solid #5811FB;outline-offset:3px}
+.plans .tier{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.plans .amt{margin-top:30px;font-size:50px;font-weight:650;letter-spacing:-.045em;line-height:1.02;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plans .amt small{font-size:15px;font-weight:500;letter-spacing:-.01em;color:var(--muted)}
+.plans .per{margin-top:10px;font-size:15px;color:var(--muted)}
+.plans .sv{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:26px 0 30px;min-height:62px}
+.plans .save{display:inline-block;padding:6px 13px;border-radius:999px;font-size:14px;font-weight:650;line-height:1.3;color:#3B2088;background:rgba(255,255,255,.85);border:1px solid rgba(88,17,251,.22)}
+.plans .mo{font-size:14px;font-weight:500;color:#3B2088}
+.plans .pick{margin-top:auto;display:grid;place-items:center;min-height:50px;border-radius:14px;font-weight:600;font-size:16px;border:1px solid rgba(88,17,251,.28);background:rgba(255,255,255,.75);color:#3B2088;box-shadow:inset 0 1px 0 #fff}
+.plans .pick::before{content:"Select"}
+.plans .tile:has(input:checked) .pick::before{content:"Selected"}
+.plans .tile:has(input:checked) .pick{border:0;color:#fff;background:linear-gradient(110deg,#7442ED 0%,#6332E0 55%,#5811FB 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px -8px rgba(88,17,251,.5)}
+.plans .tile:has(input:checked){box-shadow:0 0 0 2px #5811FB,inset 0 1px 0 #fff,0 26px 48px -26px rgba(88,17,251,.5)}
+.plans .pop{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);z-index:2;white-space:nowrap;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:650;line-height:1;color:#fff;background:linear-gradient(105deg,#3B2088 0%,#5811FB 100%);box-shadow:0 6px 16px -4px rgba(88,17,251,.45)}
+.plans .t-quarter{z-index:1}
+@media (prefers-reduced-transparency:reduce){.plans .tile{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:767px){
+ .plan-sec{margin:28px 0 32px}
+ .plan-sec h2{font-size:28px}
+ .plan-sec .hint{font-size:16px}
+ .plans .amt{font-size:42px}
+}
+
+/* Option A: Pricing row. Three equal portrait cards. Quarterly lifted. Grade deepens with value. */
+.cards-a .plans{align-items:stretch;padding-top:16px}
+.cards-a .plans .tile{aspect-ratio:3/4}
+.cards-a .plans .t-quarter{transform:translateY(-16px);--edge:transparent;border:2px solid transparent;background:linear-gradient(160deg,rgba(247,243,255,.95),rgba(236,228,255,.82)) padding-box,linear-gradient(140deg,#3B2088 0%,#5811FB 60%,#7A46FC 100%) border-box;box-shadow:inset 0 1px 0 #fff,0 34px 60px -30px rgba(88,17,251,.45)}
+.cards-a .plans .t-quarter .tier{color:#4515A8}
+.cards-a .plans .t-year{--muted:#4A3F66;background:linear-gradient(160deg,rgba(232,222,255,.95),rgba(212,194,255,.88));border-color:rgba(59,32,136,.28)}
+.cards-a .plans .t-year .amt{color:#2D146A}
+.cards-a .plans .t-year .save{background:#3B2088;color:#fff;border-color:#3B2088}
+.cards-a .plans .t-quarter:has(input:checked){box-shadow:0 0 0 3px #fff,0 0 0 5px #5811FB,0 34px 60px -30px rgba(88,17,251,.5)}
+@media (max-width:767px){
+ .cards-a .plans{flex-direction:column;gap:24px;padding-top:14px}
+ .cards-a .plans .tile{flex:none;aspect-ratio:auto;min-height:372px;padding:30px 24px 24px}
+ .cards-a .plans .t-quarter{order:-1;transform:none}
+ .cards-a .plans .tile input{top:30px;right:22px}
+}
+
+.plans .tile input{left:auto;right:26px;top:34px;transform:none}
+.cards-a .plans{padding-top:30px}
+.cards-a .plan-sec .hint{margin-bottom:6px}
+@media (max-width:767px){.plans .tile input{right:22px;top:30px}}
+@media (max-width:767px){.cards-a .plans{align-items:center}.cards-a .plans .tile{width:min(100%,318px);min-height:424px}}
+
+/* Phone QA fix 1 (7:41 PM MT): keep DOM order Monthly, Quarterly, Yearly on phone. */
+@media (max-width:767px){.cards-a .plans .t-quarter{order:0}}
+
+
+/* ===== Filled Option A cards (Hugh, Dec 15 2026). Base: GPT-6.3 Astra session 01a27cc2-6492-7243-9f85-2528c1e7ca30. Unpublished. No JS. ===== */
+/* ==========================================================
+   DISTRIBUTORSOS
+   Option A — branded membership cards
+   Shared foundation
+   ========================================================== */
+
+.cards-fill .plans,
+.cards-fill .plans *,
+.cards-fill .plans *::before,
+.cards-fill .plans *::after {
+  box-sizing: border-box;
+}
+
+.cards-fill .plans {
+  --ink: #1D1D1F;
+  --violet: #3B2088;
+  --accent: #5811FB;
+  --muted: #5C566B;
+  --divider: rgba(59,32,136,.15);
+
+  width: 100%;
+  min-width: 0;
+  max-width: 1010px;
+  margin-inline: auto;
+}
+
+.cards-fill .plans .tile {
+  --muted: #5C566B;
+
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: visible;
+  color: var(--ink);
+  border: 1px solid rgba(29,29,31,.14);
+
+  -webkit-backdrop-filter: saturate(150%) blur(14px);
+  backdrop-filter: saturate(150%) blur(14px);
+
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 20px 42px -28px rgba(29,29,31,.28);
+
+  transition:
+    box-shadow .22s ease,
+    transform .22s ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Monthly — pearl white */
+
+.cards-fill .plans .tile.t-month {
+  background: linear-gradient(
+    155deg,
+    rgba(255,255,255,.98) 0%,
+    rgba(252,250,255,.96) 52%,
+    rgba(248,246,255,.94) 100%
+  );
+}
+
+/* Quarterly — lavender with an independent gradient rim */
+
+.cards-fill .plans .tile.t-quarter {
+  z-index: 1;
+  border: 2px solid transparent;
+
+  background:
+    linear-gradient(
+      155deg,
+      rgba(249,246,255,.98) 0%,
+      rgba(242,236,255,.96) 55%,
+      rgba(236,228,255,.94) 100%
+    ) padding-box,
+    linear-gradient(
+      140deg,
+      #3B2088 0%,
+      #5811FB 60%,
+      #7A46FC 100%
+    ) border-box;
+
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 30px 56px -28px rgba(88,17,251,.38),
+    0 8px 18px -12px rgba(59,32,136,.20);
+}
+
+/* Yearly — deeper lavender */
+
+.cards-fill .plans .tile.t-year {
+  --muted: #4A3F66;
+
+  background: linear-gradient(
+    155deg,
+    rgba(235,226,255,.98) 0%,
+    rgba(224,210,255,.96) 50%,
+    rgba(212,194,255,.94) 100%
+  );
+
+  border-color: rgba(59,32,136,.26);
+}
+
+/* Typography */
+
+.cards-fill .plans .tile .tier {
+  color: #1D1D1F;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.cards-fill .plans .tile.t-quarter .tier,
+.cards-fill .plans .tile.t-year .amt {
+  color: #3B2088;
+}
+
+.cards-fill .plans .tile .amt {
+  font-weight: 650;
+  letter-spacing: -.045em;
+  line-height: 1.04;
+  font-variant-numeric: tabular-nums;
+}
+
+.cards-fill .plans .tile .amt small,
+.cards-fill .plans .tile .per {
+  color: var(--muted);
+  letter-spacing: -.01em;
+}
+
+.cards-fill .plans .tile .amt small {
+  font-weight: 500;
+}
+
+.cards-fill .plans .tile .per {
+  font-weight: 400;
+}
+
+.cards-fill .plans .tile .sv {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px 9px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+
+.cards-fill .plans .tile .save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(59,32,136,.18);
+  background: rgba(255,255,255,.86);
+  color: #3B2088;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.cards-fill .plans .tile.t-year .save {
+  background: #3B2088;
+  border-color: #3B2088;
+  color: #FFFFFF;
+}
+
+.cards-fill .plans .tile .mo {
+  color: #3B2088;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+/* Popularity badge */
+
+.cards-fill .plans .tile .pop {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  right: auto;
+  transform: translate(-50%,-50%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 16px;
+  border-radius: 999px;
+  color: #FFFFFF;
+  background: linear-gradient(
+    105deg,
+    #3B2088 0%,
+    #5811FB 100%
+  );
+
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.05;
+  white-space: nowrap;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.25),
+    0 7px 16px -6px rgba(88,17,251,.42);
+}
+
+/* Branded inclusion block */
+
+.cards-fill .plans .tile .brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border-top: 1px solid var(--divider);
+}
+
+.cards-fill .plans .tile .brand img {
+  display: block;
+  width: 118px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+
+.cards-fill .plans .tile .fill {
+  min-width: 0;
+}
+
+.cards-fill .plans .tile .fill-list {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cards-fill .plans .tile .fill-list li {
+  display: grid;
+  grid-template-columns: 15px minmax(0,1fr);
+  align-items: start;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+
+  color: #1D1D1F;
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 18px;
+  letter-spacing: -.012em;
+  text-align: left;
+}
+
+.cards-fill .plans .tile .fill-list li::before {
+  content: none;
+}
+
+.cards-fill .plans .tile .fill-list svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin-top: 1.5px;
+  color: #3B2088;
+  flex-shrink: 0;
+}
+
+.cards-fill .plans .tile .fill-list li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Selection — deliberately secondary */
+
+.cards-fill .plans .tile input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  z-index: 2;
+  left: auto;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  border: 1.5px solid #5C566B;
+  background: #FFFFFF;
+  transform: none;
+  cursor: pointer;
+}
+
+.cards-fill .plans .tile input[type="radio"]:checked {
+  border-color: #5811FB;
+  background: #5811FB;
+  box-shadow: inset 0 0 0 4px #FFFFFF;
+}
+
+.cards-fill .plans .tile input[type="radio"]:focus-visible {
+  outline: 3px solid #5811FB;
+  outline-offset: 4px;
+}
+
+.cards-fill .plans .tile:has(input:checked) {
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 0 0 2px #5811FB,
+    0 22px 46px -26px rgba(88,17,251,.38);
+}
+
+.cards-fill .plans .tile.t-quarter:has(input:checked) {
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 0 0 2px #FFFFFF,
+    0 0 0 4px #5811FB,
+    0 30px 56px -28px rgba(88,17,251,.42);
+}
+
+.cards-fill .plans .tile .pick,
+.cards-fill .plans .tile:has(input:checked) .pick {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(59,32,136,.22);
+  border-radius: 13px;
+  background: rgba(255,255,255,.68);
+  color: #3B2088;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  box-shadow: inset 0 1px 0 #FFFFFF;
+}
+
+.cards-fill .plans .tile:has(input:checked) .pick {
+  border: 0;
+  color: #FFFFFF;
+  background: linear-gradient(110deg,#7442ED 0%,#6332E0 55%,#5811FB 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px -8px rgba(88,17,251,.5);
+}
+
+.cards-fill .plans .tile .pick::before {
+  content: "Select";
+}
+
+.cards-fill .plans .tile:has(input:checked) .pick::before {
+  content: "Selected";
+}
+
+/* Preserve the checkout's single primary action */
+
+.cards-fill .card .btn.block {
+  color: #2A1868;
+
+  background: linear-gradient(
+    100deg,
+    #F3EEFF 0%,
+    #DECEFF 48%,
+    #B89CFE 100%
+  );
+
+  border: 1px solid rgba(88,17,251,.22);
+
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 12px 26px -14px rgba(88,17,251,.55);
+}
+
+/* ==========================================================
+   Desktop — Option A
+   ========================================================== */
+
+@media (min-width: 768px) {
+
+  .cards-fill .plans {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    align-items: stretch;
+    gap: 22px;
+    padding-top: 30px;
+  }
+
+  .cards-fill .plans .tile {
+    display: grid;
+
+    grid-template-columns: minmax(0,1fr);
+
+    grid-template-areas:
+      "tier"
+      "amount"
+      "period"
+      "saving"
+      "brand"
+      "included"
+      "pick";
+
+    grid-template-rows:
+      26px
+      auto
+      auto
+      minmax(28px,auto)
+      auto
+      1fr
+      auto;
+
+    align-content: start;
+    align-items: start;
+    gap: 0;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 431px;
+    aspect-ratio: auto;
+    margin: 0;
+    padding: 26px 24px 22px;
+    border-radius: 28px;
+  }
+
+  .cards-fill .plans .tile.t-quarter {
+    transform: translateY(-16px);
+    padding: 25px 23px 21px;
+  }
+
+  .cards-fill .plans .tile input[type="radio"] {
+    top: 28px;
+    right: 24px;
+  }
+
+  .cards-fill .plans .tile.t-quarter input[type="radio"] {
+    top: 27px;
+    right: 23px;
+  }
+
+  .cards-fill .plans .tile .tier {
+    grid-area: tier;
+    padding-right: 32px;
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .cards-fill .plans .tile .amt {
+    grid-area: amount;
+    margin: 17px 0 0;
+    font-size: 46px;
+    line-height: 50px;
+    white-space: nowrap;
+  }
+
+  .cards-fill .plans .tile .amt small {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .cards-fill .plans .tile .per {
+    grid-area: period;
+    margin: 5px 0 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .cards-fill .plans .tile .sv {
+    grid-area: saving;
+    margin-top: 13px;
+    min-height: 28px;
+  }
+
+  .cards-fill .plans .tile.t-month .sv:empty {
+    display: none;
+  }
+
+  .cards-fill .plans .tile.t-month {
+    grid-template-rows:
+      26px
+      auto
+      auto
+      41px
+      auto
+      1fr
+      auto;
+  }
+
+  .cards-fill .plans .tile .brand {
+    grid-area: brand;
+    margin-top: 17px;
+    padding-top: 15px;
+  }
+
+  .cards-fill .plans .tile .fill {
+    grid-area: included;
+    align-self: start;
+    margin-top: 12px;
+    padding-bottom: 16px;
+  }
+
+  .cards-fill .plans .tile .pick {
+    grid-area: pick;
+    align-self: end;
+  }
+}
+
+/* Narrow desktop and tablet */
+
+@media (min-width: 768px) and (max-width: 1050px) {
+
+  .cards-fill .plans {
+    gap: 14px;
+  }
+
+  .cards-fill .plans .tile {
+    padding-inline: 16px;
+  }
+
+  .cards-fill .plans .tile.t-quarter {
+    padding-inline: 15px;
+  }
+
+  .cards-fill .plans .tile .amt {
+    font-size: clamp(32px,4.1vw,42px);
+    white-space: normal;
+  }
+
+  .cards-fill .plans .tile .amt small {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .cards-fill .plans .tile .sv {
+    gap: 5px;
+  }
+
+  .cards-fill .plans .tile .mo {
+    font-size: 12px;
+  }
+
+  .cards-fill .plans .tile input[type="radio"] {
+    right: 16px;
+  }
+}
+
+
+/* ==========================================================
+   Shared finishing and accessibility
+   ========================================================== */
+
+.cards-fill .plan-sec h2 {
+  color: #1D1D1F;
+}
+
+.cards-fill .plan-sec .hint {
+  color: #4A3F66;
+}
+
+.cards-fill .plans .tile:has(input:focus-visible) {
+  outline: 3px solid #3B2088;
+  outline-offset: 6px;
+}
+
+.cards-fill .plans .tile .fill-list,
+.cards-fill .plans .tile .brand,
+.cards-fill .plans .tile .pick {
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .cards-fill .plans .tile:not(:has(input:checked)):hover {
+    box-shadow:
+      inset 0 1px 0 #FFFFFF,
+      0 0 0 1px rgba(88,17,251,.36),
+      0 24px 46px -26px rgba(59,32,136,.30);
+  }
+
+  .cards-fill .plans .tile.t-quarter:not(:has(input:checked)):hover {
+    box-shadow:
+      inset 0 1px 0 #FFFFFF,
+      0 0 0 1px rgba(88,17,251,.32),
+      0 34px 60px -28px rgba(88,17,251,.42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cards-fill .plans .tile,
+  .cards-fill .plans .tile .pick,
+  .cards-fill .card .btn.block {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+
+  .cards-fill .plans .tile {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .cards-fill .plans .tile.t-month {
+    background: #FAF8FF;
+  }
+
+  .cards-fill .plans .tile.t-quarter {
+    background:
+      linear-gradient(#F1EBFF,#ECE4FF) padding-box,
+      linear-gradient(
+        140deg,
+        #3B2088,
+        #5811FB 60%,
+        #7A46FC
+      ) border-box;
+  }
+
+  .cards-fill .plans .tile.t-year {
+    background: #DCCEFF;
+  }
+
+  .cards-fill .plans .tile .pick,
+  .cards-fill .plans .tile:has(input:checked) .pick {
+    background: #FFFFFF;
+  }
+}
+
+@media (forced-colors: active) {
+
+  .cards-fill h1#h-checkout {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+
+  .cards-fill .plans .tile {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .cards-fill .plans .tile:has(input:checked) {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .cards-fill .plans .tile input[type="radio"] {
+    appearance: auto;
+    -webkit-appearance: auto;
+    forced-color-adjust: auto;
+  }
+
+  .cards-fill .plans .tile .pop,
+  .cards-fill .plans .tile .save,
+  .cards-fill .plans .tile .pick {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .cards-fill .plans .tile .fill-list svg {
+    color: CanvasText;
+  }
+}
+
+
+/* Hugh fixes (7:57 PM MT): hide the ivory wordmark in light mode; keep the monthly savings slot so the brand rows line up; fill heading. */
+.cards-fill .plans .tile .brand .d{display:none}
+.cards-fill .plans .tile .brand img{display:block;height:auto}
+.cards-fill .plans .tile .fill-h{margin:0 0 9px;font-size:13px;font-weight:600;letter-spacing:-.01em;color:#1D1D1F}
+@media (min-width:768px){.cards-fill .plans .tile.t-month .sv:empty{display:flex;visibility:hidden}}
+
+
+/* ===== M1 v2 (Hugh, 8:00 PM MT): portrait cards like desktop Option A, filled, Select kept. Phone only. ===== */
+@media (max-width:767px){
+ .cards-fill:not(.m1):not(.m2) .plans{display:flex;flex-direction:column;align-items:center;gap:26px;padding-top:30px;width:100%}
+ .cards-fill:not(.m1):not(.m2) .plans .tile{display:flex;flex-direction:column;align-items:stretch;width:min(100%,326px);flex:none;aspect-ratio:auto;min-height:0;margin:0;padding:28px 24px 24px;border-radius:28px;order:0;transform:none}
+ .cards-fill:not(.m1):not(.m2) .plans .tile::after{content:none}
+ .cards-fill:not(.m1):not(.m2) .plans .tile.t-quarter{order:0;transform:none;padding:27px 23px 23px}
+ .cards-fill:not(.m1):not(.m2) .plans .tile input[type="radio"]{top:28px;right:24px;width:22px;height:22px}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .tier{font-size:20px;line-height:26px;padding:0 32px 0 0}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .amt{margin:18px 0 0;font-size:46px;line-height:1.04;white-space:nowrap}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .amt small{display:inline;margin:0;font-size:14px}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .per{margin:6px 0 0;font-size:14px;line-height:20px}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .sv{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 9px;margin:14px 0 0;min-height:28px;padding:0}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .sv:empty,.cards-fill:not(.m1):not(.m2) .plans .tile.t-month .sv:empty{display:flex;visibility:hidden}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .brand{display:flex;margin:18px 0 0;padding:16px 0 0;border-top:1px solid rgba(59,32,136,.15)}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .brand img{width:118px}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .fill{margin:10px 0 0;padding:0 0 20px}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .fill-list{gap:6px}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .fill-list li{grid-template-columns:15px minmax(0,1fr);gap:8px;font-size:14px;line-height:19px}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .fill-list svg{width:15px;height:15px}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .fill-h{font-size:14px;margin:0 0 10px}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .pick,.cards-fill:not(.m1):not(.m2) .plans .tile:has(input:checked) .pick{display:grid;margin-top:auto;min-height:48px;border-radius:14px;font-size:16px}
+ .cards-fill:not(.m1):not(.m2) .plans .pop{left:50%;right:auto;transform:translate(-50%,-50%)}
+}
+
+
+/* M1 v3 (Hugh, 8:02 PM MT): brand left aligned with a full divider, tighter gap above, room for the badge. */
+@media (max-width:767px){
+ .cards-fill:not(.m1):not(.m2) .plans{gap:34px}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .brand{align-self:stretch;width:auto;justify-content:flex-start;margin-top:4px}
+ .cards-fill:not(.m1):not(.m2) .plans .tile .fill{align-self:stretch}
+ .cards-fill:not(.m1):not(.m2) .plans .tile.t-quarter{margin-top:4px}
+}
