@@ -61,3 +61,9 @@ main h2,#h-simpler{text-align:center;margin-left:auto;margin-right:auto;text-wra
 #pricing #h-pricing,#faq #h-faq,#founders #h-founders{max-width:900px;width:auto;margin-left:auto;margin-right:auto}
 #strategy .st-head{max-width:820px}
 #inside .in-quote,#inside .in-sign{margin-left:auto;margin-right:auto}
+
+/* Phone: keep head lines clear of the fixed vertical Join tab (starts at x=346). */
+@media (max-width:600px){
+  #why .why-head,#strategy .st-head{padding-left:0;padding-right:28px;box-sizing:border-box}
+  #strategy #s-loop{font-size:min(19px,3.32vw);letter-spacing:-.026em;position:relative;left:-6px}
+}
