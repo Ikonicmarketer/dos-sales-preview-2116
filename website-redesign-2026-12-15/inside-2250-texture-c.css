@@ -1,0 +1,53 @@
+/* Option C, architectural paper. Astra session 01a27d6a-cc49-78a1-bbf8-e6e06f7b4b6a. Fine embossed microdots on warm mineral white. */
+#inside {
+  color-scheme: light;
+  color: #1c1c1e;
+  background-color: #f5f4f0;
+  background-image:
+    radial-gradient(ellipse 58% 58% at 50% 36%, rgba(252,251,248,.94) 0%, rgba(250,249,246,.66) 42%, transparent 100%),
+    radial-gradient(circle at 8px 8px, rgba(35,35,32,.14) 0 0.7px, transparent 1.15px),
+    radial-gradient(circle at 8px 9px, rgba(255,255,255,.88) 0 0.55px, transparent 0.95px),
+    linear-gradient(180deg, rgba(68,59,45,.03), transparent 18%, transparent 82%, rgba(68,59,45,.03));
+  background-size: 100% 100%, 16px 16px, 16px 16px, 100% 100%;
+  background-position: center, 0 0, 0 0, center;
+  background-repeat: no-repeat, repeat, repeat, no-repeat;
+  padding-block: clamp(80px, 10vw, 152px);
+}
+#inside #h-inside {
+  color: #1c1c1e;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-align: center;
+}
+#inside #h-inside br.pyr { display: none; }
+@media (min-width: 768px) {
+  #inside #h-inside { font-size: clamp(36px, 4.4vw, 60px); }
+  #inside #h-inside br.pyr { display: inline; }
+}
+#inside .in-quote {
+  max-width: 700px;
+  margin-top: clamp(32px, 3.5vw, 52px);
+  padding-top: 0;
+  color: #3a3a3c;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.58;
+  text-align: left;
+  text-wrap: pretty;
+}
+#inside .in-quote::before {
+  position: static;
+  display: block;
+  height: .52em;
+  font-size: clamp(72px, 6vw, 88px);
+  color: #626267;
+}
+#inside .in-sign {
+  max-width: 700px;
+  margin-top: 20px;
+  color: #1c1c1e;
+  text-align: left;
+  text-wrap: balance;
+}
+@media (prefers-color-scheme: dark) {
+  #inside { background-color: #eeede9; color-scheme: light; }
+}
