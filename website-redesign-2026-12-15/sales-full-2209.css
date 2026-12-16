@@ -70,7 +70,25 @@ main h2,#h-simpler{text-align:center;margin-left:auto;margin-right:auto;text-wra
   #strategy #s-loop{font-size:min(19px,3.32vw);letter-spacing:-.026em}
 }
 
-/* Phone: keep the centered compensation paragraph clear of the floating Join tab. */
+/* Phone: keep body lines clear of the floating Join tab, which starts at x=346.
+   The come-inside line keeps its accepted overlap. */
 @media (max-width:600px){
-  #why .why-story p:nth-child(2){padding-left:36px;padding-right:36px;box-sizing:border-box}
+  #why .why-story p:first-child,
+  #why .why-story p:nth-child(2),
+  #s-hero,#trust-hero,.cap-note,#indep-hero,
+  .num-intro,.fine,.org-setup,.org-close,.st-body,#s-pricing{
+    padding-left:36px;padding-right:36px;box-sizing:border-box
+  }
+  #inside .in-quote,#founders .rank-d,.rank-d,.refund,#faq .fq-ans,#faq summary,#faq details>p,#strategy li p{
+    padding-right:36px;box-sizing:border-box
+  }
+  #facts .facts-two li:nth-child(2) span{padding-right:18px;box-sizing:border-box}
+}
+
+@media (max-width:600px){
+  #inside #h-inside{padding-left:16px;padding-right:16px;box-sizing:border-box}
+  #why article.cmp{padding-right:32px}
+}
+@media (max-width:600px){
+  #h-hero span.acc{letter-spacing:-.05em}
 }
