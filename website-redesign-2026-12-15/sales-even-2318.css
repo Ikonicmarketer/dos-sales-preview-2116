@@ -1,0 +1,33 @@
+/* ACC-20261215-2318. Texture B unpublished preview only.
+   Desktop: even out the two welcome lines under the closing photos.
+   Desktop: closing Join button a bit bigger.
+   Desktop: Why story paragraphs and "How to read these cards" a bit bigger.
+   Words unchanged. Phone sizes unchanged. */
+
+@media (min-width: 768px) {
+  .lp-close .welcome {
+    text-wrap: balance;
+  }
+
+  .lp-close .cta {
+    min-height: 60px;
+    padding: 0 44px;
+    font-size: 19px;
+  }
+
+  #why .why-story p:first-child {
+    font-size: 27px;
+    line-height: 1.4;
+  }
+
+  #why .why-story p:nth-child(2) {
+    font-size: 22px;
+    line-height: 1.5;
+  }
+
+  #why .num-intro,
+  .w-why.why-light .num-intro {
+    font-size: 25px;
+    line-height: 1.35;
+  }
+}
