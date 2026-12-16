@@ -1,0 +1,77 @@
+/* ACC-20261215-2347. Unpublished checkout-cards-a-fill.html only.
+   White page #FFFFFF in light and dark appearance.
+   Top logo stays the ink wordmark with the purple OS, because the header is white. */
+
+html, body {
+  background: #FFFFFF !important;
+  color: #0B0B0C;
+}
+header.bar {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0B0B0C;
+}
+
+/* Checkout header is white in both appearances, so keep the ink coloured wordmark. */
+header.bar .logo .l { display: block; }
+header.bar .logo .d { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #FFFFFF;
+    --text: #0B0B0C;
+  }
+  html, body {
+    background: #FFFFFF !important;
+    color: #0B0B0C;
+  }
+  header.bar {
+    background: rgba(255, 255, 255, 0.92);
+    color: #0B0B0C;
+  }
+  header.bar .logo .l { display: block; }
+  header.bar .logo .d { display: none; }
+
+  .co .eyebrow,
+  .co .lede,
+  .stepper,
+  .stepper .s,
+  .note,
+  .legal,
+  .legal p {
+    color: #3F3A34;
+  }
+  .stepper .s.on {
+    color: #0B0B0C;
+  }
+  .stepper .s .num {
+    color: #0B0B0C;
+    border-color: rgba(29, 29, 31, 0.35);
+  }
+  .stepper .s.on .num {
+    background: #5811FB;
+    color: #FFFFFF;
+    border-color: #5811FB;
+  }
+  .stepper .rule {
+    background: rgba(29, 29, 31, 0.18);
+  }
+  .co h1#h-checkout {
+    background: linear-gradient(100deg, #1D1D1F 0%, #1D1D1F 34%, #3B2088 54%, #5811FB 76%, #7A46FC 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .cards-fill .plan-sec h2,
+  .plan-sec h2 {
+    color: #1D1D1F;
+  }
+  .cards-fill .plan-sec .hint,
+  .plan-sec .hint {
+    color: #3F3A34;
+  }
+  .note a,
+  .legal a {
+    color: #3B2088;
+  }
+}
