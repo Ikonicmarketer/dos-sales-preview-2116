@@ -69,3 +69,8 @@ main h2,#h-simpler{text-align:center;margin-left:auto;margin-right:auto;text-wra
   #why .why-head,#strategy .st-head{padding-left:0;padding-right:28px;box-sizing:border-box;position:relative;left:14px}
   #strategy #s-loop{font-size:min(19px,3.32vw);letter-spacing:-.026em}
 }
+
+/* Phone: keep the centered compensation paragraph clear of the floating Join tab. */
+@media (max-width:600px){
+  #why .why-story p:nth-child(2){padding-left:36px;padding-right:36px;box-sizing:border-box}
+}
