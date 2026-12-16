@@ -1,0 +1,9 @@
+/* Real Apple product photo: MacBook Pro with PROLED XDR Display, Space Black (apple.com, see SOURCE.md).
+   The laptop pixels are Apple's photo. Only the screen area carries the DistributorsOS dashboard.
+   ONE raster (2280x1216) for desktop and phone, sized by width only, so the device and the screen layout are identical at every size. */
+.laptop.mac-pro{max-width:1040px}
+.mac-pro picture,.mac-pro img{display:block;width:100%;height:auto;aspect-ratio:2280/1216}
+.mac-pro img{filter:drop-shadow(0 22px 30px rgba(0,0,0,.30))}
+@media (prefers-color-scheme: dark){.mac-pro img{filter:drop-shadow(0 0 .5px rgba(255,255,255,.18)) drop-shadow(0 22px 30px rgba(0,0,0,.6))}}
+@media (max-width:767px){.laptop.mac-pro{margin:0 -6px;width:auto}.mac-pro img{filter:drop-shadow(0 12px 16px rgba(0,0,0,.30))}}
+@media (max-width:767px) and (prefers-color-scheme: dark){.mac-pro img{filter:drop-shadow(0 0 .5px rgba(255,255,255,.18)) drop-shadow(0 12px 16px rgba(0,0,0,.6))}}
