@@ -1,9 +1,9 @@
-/* ACC-20261215-2335. Texture B unpublished preview only.
-   "Co-founders of DistributorsOS" centered under the two closing founder photos.
-   Names and ranks stay. */
+/* ACC-20261215-2339. Texture B unpublished preview only.
+   "Your Co-Founders of DistributorsOS" centered above the two closing founder photos.
+   Names and ranks stay under the photos. */
 
 .lp-close .close-cofounders {
-  margin: 22px auto 0;
+  margin: 18px auto 20px;
   padding: 0;
   text-align: center;
   font-size: 17px;
@@ -13,18 +13,11 @@
   color: #1d1d1f;
 }
 
-.lp-close .close-cofounders + .welcome {
-  margin-top: 18px;
-}
-
 @media (max-width: 600px) {
   .lp-close .close-cofounders {
-    margin-top: 16px;
+    margin: 14px auto 16px;
     font-size: 15px;
     padding-left: 12px;
     padding-right: 12px;
-  }
-  .lp-close .close-cofounders + .welcome {
-    margin-top: 14px;
   }
 }
