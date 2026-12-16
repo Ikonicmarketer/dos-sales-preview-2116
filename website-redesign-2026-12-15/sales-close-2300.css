@@ -1,0 +1,105 @@
+/* ACC-20261215-2300. Unpublished closing section only. Static CSS, no JS.
+   Divider above "Built by the people you'll see on the calls".
+   Photos and the welcome text move up. The section is shorter.
+   Welcome text uses the screen width: 2 lines on desktop 1440.
+   Closing Join button: white to purple, dark label. Floating Join tab unchanged. */
+
+.lp-close .close {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.lp-close .close-built-rule {
+  display: block;
+  width: 200px;
+  height: 1px;
+  border: 0;
+  margin: 44px auto 0;
+  background: #c7c7cc;
+}
+
+.lp-close #h-close-built {
+  margin-top: 28px;
+}
+
+.lp-close #h-close-built + .founders,
+.lp-close .founders {
+  margin-top: 22px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.lp-close .welcome {
+  margin-top: 28px;
+  max-width: none;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding-left: 32px;
+  padding-right: 32px;
+  box-sizing: border-box;
+  text-wrap: wrap;
+}
+
+.lp-close .welcome + .cta {
+  margin-top: 28px;
+}
+
+.lp-close .cta {
+  background: linear-gradient(135deg, #ffffff 0%, #f5efff 22%, #e2d2ff 48%, #c4a3ff 74%, #a47aff 100%);
+  color: #160d29;
+  -webkit-text-fill-color: #160d29;
+  font-weight: 600;
+  text-shadow: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(82, 38, 196, .28),
+    0 2px 4px rgba(45, 18, 100, .08),
+    0 8px 20px -8px rgba(90, 44, 190, .32);
+}
+
+@media (hover: hover) {
+  .lp-close .cta:hover {
+    background: linear-gradient(135deg, #ffffff 0%, #f0e7ff 22%, #dac5ff 48%, #b991ff 74%, #9966ff 100%);
+    color: #160d29;
+    -webkit-text-fill-color: #160d29;
+  }
+}
+
+.lp-close .cta:focus-visible {
+  color: #160d29;
+  -webkit-text-fill-color: #160d29;
+  outline: 3px solid #6332e0;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .lp-close .close {
+    padding-top: 56px;
+    padding-bottom: 72px;
+  }
+  .lp-close .close-built-rule {
+    width: 148px;
+    margin-top: 28px;
+  }
+  .lp-close #h-close-built {
+    margin-top: 18px;
+  }
+  .lp-close #h-close-built + .founders,
+  .lp-close .founders {
+    margin-top: 16px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .lp-close .welcome {
+    margin-top: 20px;
+    width: 100vw;
+    margin-left: -16px;
+    margin-right: 0;
+    padding-left: 12px;
+    padding-right: 48px;
+    box-sizing: border-box;
+  }
+  .lp-close .welcome + .cta {
+    margin-top: 22px;
+  }
+}

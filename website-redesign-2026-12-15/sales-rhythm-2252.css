@@ -3,29 +3,78 @@
    Dark mode: section backgrounds stay as the live links already switch them.
    Black comparison cards on the white Why section become tinted Liquid Glass. */
 
-/* Tinted Liquid Glass on black cards that sit on white. */
+/* ACC-20261215-2302. Smoked Liquid Glass, hyper realistic, on the black cards on white.
+   Smoked translucent body, bright specular rim, bevel, and thickness.
+   Face stays dark enough for lavender labels. Sheen stays on the rim, not across the text.
+   Astra session 01a27d74-5772-7981-808a-467d2ee76116. */
+
 #why .cmp,
 #why .org {
   color: #fff;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.03) 26%, transparent 58%),
-    linear-gradient(180deg, rgba(42,42,48,.96), rgba(12,12,14,.97)) !important;
-  border: 1px solid rgba(255,255,255,.28);
-  border-top-color: rgba(255,255,255,.46);
+  position: relative;
+  isolation: isolate;
   border-radius: 28px;
-  -webkit-backdrop-filter: saturate(160%) blur(24px);
-  backdrop-filter: saturate(160%) blur(24px);
+  border: 1px solid rgba(255,255,255,.34);
+  border-top-color: rgba(255,255,255,.72);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.02) 5%, transparent 10%),
+    radial-gradient(ellipse 80% 40% at 100% 110%, rgba(186,180,220,.08) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(12,12,18,.93) 0%, rgba(7,7,12,.94) 55%, rgba(4,4,9,.95) 100%) !important;
+  background-clip: padding-box !important;
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  backdrop-filter: blur(30px) saturate(170%);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.72),
-    inset 1px 0 0 rgba(255,255,255,.14),
-    inset -1px 0 0 rgba(255,255,255,.08),
-    inset 0 -1px 0 rgba(255,255,255,.05),
-    0 18px 40px -24px rgba(0,0,0,.45);
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 2px 0 rgba(255,255,255,.28),
+    inset 1px 0 0 rgba(255,255,255,.50),
+    inset -1px 0 0 rgba(255,255,255,.18),
+    inset 0 -1px 0 rgba(255,255,255,.26),
+    inset 0 2px 2px rgba(255,255,255,.16),
+    inset 0 -3px 4px rgba(0,0,0,.42),
+    inset 3px 0 8px rgba(255,255,255,.04),
+    inset -3px 0 10px rgba(0,0,0,.22),
+    inset 0 -18px 32px -16px rgba(0,0,0,.45),
+    0 1px 1px rgba(8,8,16,.12),
+    0 10px 22px -10px rgba(8,8,16,.28),
+    0 28px 56px -24px rgba(8,8,16,.32);
 }
+
+#why .cmp::before,
+#why .org::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 1px;
+  height: 1px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.95) 18%, rgba(255,255,255,.55) 55%, transparent);
+  z-index: 2;
+}
+
+#why .cmp::after,
+#why .org::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+  background: none;
+  z-index: 0;
+}
+
+#why .cmp > *,
+#why .org > * {
+  position: relative;
+  z-index: 1;
+}
+
 @media (prefers-reduced-transparency: reduce) {
   #why .cmp,
   #why .org {
-    background: #1c1c1e !important;
+    background: linear-gradient(180deg, #24242b 0%, #19191f 48%, #141419 100%) !important;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
