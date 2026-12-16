@@ -1,0 +1,15 @@
+/* ACC-20261215-2309. Unpublished previews only.
+   Hero water loops on phone as well as desktop, unless reduced motion is requested.
+   Shared assets/sales.css stays unchanged so locked home.html and 940 stay unchanged. */
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .hero-media video {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-media video {
+    display: none !important;
+  }
+}
