@@ -1,0 +1,90 @@
+/* ACC-20261215-2323. Texture B unpublished preview only.
+   Bryan, 11:23 PM MT: remove the shine; much darker tint, close to black, frosted and slightly transparent.
+   Astra session 01a27d87-21a0-7861-8a51-e2b206d83515, model gpt-6.3-astra. */
+
+#why .cmp,
+#why .org {
+  color: #f8f7fc !important;
+  border-color: rgba(15, 14, 22, .85) !important;
+  background: linear-gradient(
+    165deg,
+    rgba(13, 13, 21, .92) 0%,
+    rgba(10, 10, 18, .94) 55%,
+    rgba(9, 9, 16, .95) 100%
+  ) !important;
+  background-clip: padding-box !important;
+  -webkit-backdrop-filter: blur(32px) saturate(110%) !important;
+  backdrop-filter: blur(32px) saturate(110%) !important;
+  box-shadow:
+    0 8px 20px -8px rgba(10, 8, 18, .24),
+    0 24px 48px -18px rgba(10, 8, 18, .22) !important;
+}
+
+#why .cmp::before,
+#why .cmp::after,
+#why .org::before,
+#why .org::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  opacity: 0 !important;
+}
+
+#why .cmp .cmp-setup,
+#why .org .cmp-setup,
+#why .org .org-setup,
+#why .cmp .fig,
+#why .org .fig,
+#why .org .org-fig,
+#why .org .org-quote,
+#why .cmp .gap,
+#why .org .gap,
+#why .org .org-close,
+#why .cmp p,
+#why .org p,
+#why .cmp strong,
+#why .org strong {
+  color: #f8f7fc !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+#why .cmp .cmp-label,
+#why .org .cmp-label {
+  color: #cbb5ff !important;
+  opacity: 1 !important;
+}
+
+#why .cmp .bsent,
+#why .org .bsent {
+  color: #d4d1de !important;
+  opacity: 1 !important;
+}
+
+#why .cmp .brow.old .blab,
+#why .org .brow.old .blab {
+  color: #ffffff !important;
+  background: #393841 !important;
+  opacity: 1 !important;
+}
+
+#why .cmp .brow.new .blab,
+#why .org .brow.new .blab {
+  color: #19132a !important;
+  background: #cbb5ff !important;
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #why .cmp,
+  #why .org {
+    background: #191920 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
