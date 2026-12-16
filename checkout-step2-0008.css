@@ -1,0 +1,152 @@
+/* ACC-20261216-0008. Unpublished payment step only.
+   Same white, light-locked checkout look. Payment layout from the existing step 2. */
+
+.stepper .s.done .num {
+  background: #5811FB;
+  color: #FFFFFF;
+  border-color: #5811FB;
+}
+.stepper .s.done .num svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+.stepper .s .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#pay .due {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(11, 11, 12, 0.12);
+  color: #0B0B0C;
+  font-size: 16px;
+  font-weight: 600;
+}
+#pay .due b {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+#pay .btn.block {
+  margin-top: 16px;
+}
+#pay .fine {
+  margin: 14px 0 0;
+  color: #3F3A34;
+  font-size: 13px;
+  line-height: 1.45;
+}
+#pay .fine a,
+#pay .back {
+  color: #3B2088;
+}
+#pay .back {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.plan-state[hidden] {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .stepper .s.done .num {
+    background: #5811FB;
+    color: #FFFFFF;
+    border-color: #5811FB;
+  }
+  #pay .due,
+  #pay .due b {
+    color: #0B0B0C;
+  }
+  #pay .fine {
+    color: #3F3A34;
+  }
+}
+
+/* Keep the footer light when the device is in dark appearance. */
+@media (prefers-color-scheme: dark) {
+  footer.foot,
+  footer.foot.light {
+    background: #FEF7EE;
+    color: #57534D;
+  }
+  footer.foot nav a {
+    color: #0B0B0C;
+  }
+}
+
+/* Match the light-appearance card surfaces when the device is dark. */
+@media (prefers-color-scheme: dark) {
+  #pay,
+  .inc-card,
+  .mbar,
+  aside .inc-card,
+  .co .card,
+  .co .mbar {
+    background: rgba(255, 255, 255, 0.55) !important;
+    background-color: rgba(255, 255, 255, 0.55) !important;
+  }
+  .summary,
+  aside .summary,
+  .co .summary {
+    background: rgba(255, 255, 255, 0.5) !important;
+    background-color: rgba(255, 255, 255, 0.5) !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .field input {
+    background: #FFFFFF;
+    color: #0B0B0C;
+    border-color: #8A847D;
+  }
+  .note a,
+  .legal a {
+    color: #6332E0;
+  }
+  .mbar,
+  .inc-card .inc-more {
+    color: #1D1D1F;
+  }
+  .inc-card .when {
+    color: #57534D;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .mbar,
+  .co .mbar,
+  aside .inc-card .inc-more,
+  .inc-card .inc-more {
+    color: #1D1D1F !important;
+  }
+  aside .inc-card .when,
+  .inc-card .when {
+    color: #57534D !important;
+  }
+  aside .summary,
+  .summary,
+  .summary h2,
+  .summary .price,
+  .summary .price strong {
+    color: #1D1D1F !important;
+  }
+  aside .summary .eyebrow,
+  .summary .eyebrow {
+    color: #5B5B60 !important;
+  }
+  aside .summary .price > span,
+  aside .summary p.m,
+  .summary .price > span,
+  .summary p.m {
+    color: #4A4A4F !important;
+  }
+}
