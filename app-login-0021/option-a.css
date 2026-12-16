@@ -1,0 +1,32 @@
+/* ACC-20261216-0021 Option A: Centered. Logo sits quietly top-left, as on the checkout header.
+   One Liquid Glass card centered on a white page with a soft lavender aura. */
+
+body::before {
+  background:
+    radial-gradient(720px 520px at 50% 8%, rgba(122, 70, 252, 0.14), rgba(122, 70, 252, 0) 70%),
+    radial-gradient(620px 480px at 12% 88%, rgba(185, 155, 255, 0.16), rgba(185, 155, 255, 0) 70%),
+    radial-gradient(620px 480px at 90% 80%, rgba(88, 17, 251, 0.10), rgba(88, 17, 251, 0) 70%);
+}
+
+.page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+
+.logo img { height: 32px; width: auto; }
+.hl_login--header {
+  padding: 24px 40px;
+  display: flex;
+  align-items: center;
+}
+
+main { flex: 1; display: flex; }
+.hl_login--body {
+  flex: 1;
+  align-items: center;
+  padding: 24px 20px 96px;
+}
+
+@media (max-width: 480px) {
+  .hl_login--header { padding: 18px 20px; }
+  .logo img { height: 26px; }
+  .hl_login--body { padding-top: 28px; }
+  .hl_login--body { align-items: flex-start; padding: 36px 16px 48px; }
+}

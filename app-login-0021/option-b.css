@@ -1,0 +1,69 @@
+/* ACC-20261216-0021 Option B: Split brand panel. Desktop: a large rounded Liquid Glass
+   brand panel on the left with the coloured wordmark, the sign-in card on the right.
+   Phone: the brand panel becomes a rounded glass band above the card. No new copy. */
+
+body::before {
+  background:
+    radial-gradient(820px 620px at 8% 10%, rgba(122, 70, 252, 0.18), rgba(122, 70, 252, 0) 68%),
+    radial-gradient(760px 560px at 30% 96%, rgba(185, 155, 255, 0.20), rgba(185, 155, 255, 0) 70%),
+    radial-gradient(640px 520px at 96% 20%, rgba(88, 17, 251, 0.07), rgba(88, 17, 251, 0) 70%);
+}
+
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.brand-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  outline: 1px solid rgba(29, 29, 31, 0.08);
+  outline-offset: -1px;
+  overflow: hidden;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.62) 0%, rgba(244, 239, 255, 0.46) 55%, rgba(232, 222, 255, 0.42) 100%);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  backdrop-filter: saturate(160%) blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 30px 60px -34px rgba(59, 32, 136, 0.30);
+}
+/* soft light bloom inside the glass panel */
+.brand-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 380px at 30% 22%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(560px 420px at 78% 84%, rgba(122, 70, 252, 0.16), rgba(122, 70, 252, 0) 70%);
+}
+.brand-panel img { position: relative; height: 64px; width: auto; }
+
+.signin-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.signin-side main { width: 100%; display: flex; justify-content: center; }
+
+.card { max-width: 484px; }
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+  .brand-panel { border-radius: 26px; min-height: 132px; }
+  .brand-panel img { height: 34px; }
+  .signin-side { align-items: flex-start; padding: 8px 0 24px; }
+}
