@@ -1,0 +1,141 @@
+/* Unpublished 9:40 PM MT copy. Scoped to sales-full-no-awards-940.html. */
+
+/* Two white stat boxes, Apple system font */
+.w-facts{background:#F5F5F7;padding:28px 0 36px}
+.facts.facts-two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+.facts.facts-two li{
+  background:#FFFFFF;
+  border:1px solid rgba(29,29,31,.08);
+  border-radius:22px;
+  padding:28px 28px 26px;
+  border-left:1px solid rgba(29,29,31,.08);
+  box-shadow:0 1px 2px rgba(0,0,0,.04), 0 16px 36px -24px rgba(0,0,0,.22);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.facts.facts-two li:first-child{padding-left:28px;border-left:1px solid rgba(29,29,31,.08)}
+.facts.facts-two b{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:34px;
+  line-height:1.08;
+  font-weight:650;
+  letter-spacing:-.028em;
+  color:#1D1D1F;
+}
+.facts.facts-two span{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:19px;
+  line-height:1.35;
+  font-weight:500;
+  letter-spacing:-.012em;
+  color:#1D1D1F;
+}
+@media (max-width:767px){
+  .w-facts{padding:16px 0 22px}
+  .facts.facts-two{grid-template-columns:1fr;gap:12px}
+  .facts.facts-two li,
+  .facts.facts-two li:first-child{padding:20px 18px 18px}
+  .facts.facts-two b{font-size:26px}
+  .facts.facts-two span{font-size:16px}
+}
+@media (prefers-color-scheme:dark){
+  .w-facts{background:#F5F5F7}
+  .facts.facts-two li,
+  .facts.facts-two li:first-child{background:#FFFFFF;border-color:rgba(29,29,31,.08)}
+  .facts.facts-two b,.facts.facts-two span{color:#1D1D1F}
+}
+
+/* Why section white, including dark mode */
+.w-why.why-light{
+  background:#FFFFFF;
+  color:#1D1D1F;
+  --text:#1D1D1F;
+  --muted:#515154;
+  --ink-text:#1D1D1F;
+  --ink-muted:#515154;
+  --ink-line:rgba(29,29,31,.12);
+  --ink-accent:#6332E0;
+  --line:rgba(29,29,31,.12);
+}
+.w-why.why-light .why-story p{color:#3A3A3C}
+.w-why.why-light .why-story p:first-child{color:#1D1D1F}
+.w-why.why-light .why-sub,
+.w-why.why-light #s-why{color:#3A3A3C}
+.w-why.why-light .why-rule{background:rgba(29,29,31,.28)}
+.w-why.why-light .num-intro{color:#1D1D1F}
+.w-why.why-light #h-why{
+  color:#1D1D1F;
+  text-wrap:balance;
+}
+
+/* Comparison cards: keep drama, light-section readable, stronger old/new labels */
+.w-why.why-light .cmp,
+.w-why.why-light .org{
+  background:linear-gradient(180deg,#1C1C1E,#111113);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    0 22px 48px -26px rgba(0,0,0,.45);
+  color:#F5F5F7;
+}
+.w-why.why-light .cmp-label{color:#C4B5FF;font-size:13px;letter-spacing:.08em}
+.w-why.why-light .cmp-setup,
+.w-why.why-light .org-setup{color:#F5F5F7}
+.w-why.why-light .blab{
+  display:inline-block;
+  font-size:15px;
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:-.01em;
+  padding:6px 11px;
+  border-radius:999px;
+}
+.w-why.why-light .brow.old .blab{
+  color:#F5F5F7;
+  background:rgba(245,245,247,.16);
+  box-shadow:inset 0 0 0 1px rgba(245,245,247,.28);
+}
+.w-why.why-light .brow.new .blab{
+  color:#1D1D1F;
+  background:#E4D9FF;
+  box-shadow:0 0 0 1px rgba(185,155,255,.8), 0 0 18px rgba(185,155,255,.35);
+}
+.w-why.why-light .brow.old .bsent{color:#D1D1D6;font-weight:600;font-size:16px}
+.w-why.why-light .brow.new .bsent{color:#E4D9FF;font-weight:700;font-size:16px}
+.w-why.why-light .fig{font-size:26px;color:#F5F5F7}
+.w-why.why-light .new .fig{color:#D8CCFF}
+.w-why.why-light .old .fill{background:#A1A1A6}
+.w-why.why-light .new .fill{background:#B99BFF}
+.w-why.why-light .gap{color:#FFFFFF;border-top-color:rgba(245,245,247,.2);font-size:22px}
+.w-why.why-light .org-quote{color:#D8CCFF}
+.w-why.why-light .org-close{color:#F5F5F7;border-top-color:rgba(245,245,247,.2)}
+.w-why.why-light .org-fig{color:#D1D1D6}
+
+/* Disclaimer centered, smaller, labeled */
+.w-why.why-light .fine{
+  margin-top:28px;
+  margin-left:auto;
+  margin-right:auto;
+  max-width:760px;
+  text-align:center;
+  font-size:12px;
+  line-height:1.45;
+  color:#515154;
+}
+.w-why.why-light .disc-label{
+  display:inline;
+  font-weight:700;
+  color:#1D1D1F;
+  letter-spacing:-.01em;
+}
+@media (max-width:767px){
+  .w-why.why-light .fine{font-size:11.5px;max-width:100%}
+  .w-why.why-light .blab{font-size:14px}
+  .w-why.why-light #h-why{font-size:22px;line-height:1.12;letter-spacing:-.022em}
+}
