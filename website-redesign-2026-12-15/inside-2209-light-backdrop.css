@@ -1,0 +1,63 @@
+#inside {
+  color-scheme: light;
+  color: #1d1d1f;
+  background:
+    radial-gradient(ellipse 78% 48% at 0% 0%,
+      #e6defc, #eee9fd 62%, transparent 62.3%),
+    radial-gradient(ellipse 86% 60% at 0% 0%,
+      #eee9fd, transparent 100%),
+    radial-gradient(ellipse 80% 43% at 100% 100%,
+      #e6defc, #eee9fd 68%, transparent 68.3%),
+    radial-gradient(ellipse 94% 54% at 100% 100%,
+      #eee9fd, transparent 100%),
+    #f8f7fd;
+  padding-block: clamp(80px, 10vw, 152px);
+}
+
+#inside #h-inside {
+  color: #1d1d1f;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-align: center;
+}
+
+#inside #h-inside br.pyr {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  #inside #h-inside {
+    font-size: clamp(36px, 4.4vw, 60px);
+  }
+
+  #inside #h-inside br.pyr {
+    display: inline;
+  }
+}
+
+#inside .in-quote {
+  max-width: 700px;
+  margin-top: clamp(32px, 3.5vw, 52px);
+  padding-top: 0;
+  color: #3a3a3c;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.58;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+#inside .in-quote::before {
+  position: static;
+  display: block;
+  height: .52em;
+  font-size: clamp(72px, 6vw, 88px);
+  color: #6332e0;
+}
+
+#inside .in-sign {
+  max-width: 700px;
+  margin-top: 20px;
+  color: #1d1d1f;
+  text-align: left;
+  text-wrap: balance;
+}
