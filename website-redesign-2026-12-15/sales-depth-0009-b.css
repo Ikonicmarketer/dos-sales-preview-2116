@@ -1,0 +1,75 @@
+/* ACC-20261216-0009 option B. Unpublished Texture B copy only.
+   Soft light behind the same Space Black laptop, with a contact shadow under the base.
+   Laptop image unchanged. */
+
+.hero-device .laptop.mac-pro {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-device .laptop.mac-pro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 4%;
+  right: 4%;
+  top: 2%;
+  bottom: 10%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%,
+    rgba(236, 240, 248, 0.78) 0%,
+    rgba(196, 208, 230, 0.46) 36%,
+    rgba(150, 166, 196, 0.18) 58%,
+    rgba(150, 166, 196, 0) 74%);
+  filter: blur(34px);
+}
+
+.hero-device .laptop.mac-pro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 12%;
+  right: 12%;
+  bottom: 14%;
+  height: 16%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 72%);
+  filter: blur(16px);
+}
+
+.hero-device .mac-pro img {
+  position: relative;
+  z-index: 1;
+  filter:
+    drop-shadow(0 0 0.7px rgba(236, 240, 246, 0.7))
+    drop-shadow(0 26px 28px rgba(0, 0, 0, 0.5));
+}
+
+@media (max-width: 767px) {
+  .hero-device .laptop.mac-pro::before {
+    left: 0;
+    right: 0;
+    filter: blur(16px);
+  }
+  .hero-device .mac-pro img {
+    filter:
+      drop-shadow(0 0 0.6px rgba(236, 240, 246, 0.75))
+      drop-shadow(0 14px 18px rgba(0, 0, 0, 0.5));
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero-device .mac-pro img {
+    filter:
+      drop-shadow(0 0 0.7px rgba(236, 240, 246, 0.7))
+      drop-shadow(0 26px 28px rgba(0, 0, 0, 0.5));
+  }
+}
+
+@media (max-width: 767px) and (prefers-color-scheme: dark) {
+  .hero-device .mac-pro img {
+    filter:
+      drop-shadow(0 0 0.6px rgba(236, 240, 246, 0.75))
+      drop-shadow(0 14px 18px rgba(0, 0, 0, 0.5));
+  }
+}

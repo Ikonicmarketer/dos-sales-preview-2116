@@ -1,0 +1,41 @@
+/* ACC-20261216-0009 option A. Unpublished Texture B copy only.
+   Silver rim light around the same Space Black laptop, so its edges separate from the dark hero.
+   Laptop image unchanged. */
+
+.hero-device .mac-pro img {
+  filter:
+    drop-shadow(0 0 0.6px rgba(245, 247, 250, 0.95))
+    drop-shadow(0 0 1.5px rgba(226, 232, 240, 0.8))
+    drop-shadow(0 0 14px rgba(198, 210, 228, 0.45))
+    drop-shadow(0 22px 36px rgba(0, 0, 0, 0.55));
+}
+
+@media (max-width: 767px) {
+  .hero-device .mac-pro img {
+    filter:
+      drop-shadow(0 0 0.6px rgba(245, 247, 250, 0.95))
+      drop-shadow(0 0 1.2px rgba(226, 232, 240, 0.85))
+      drop-shadow(0 0 9px rgba(198, 210, 228, 0.5))
+      drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero-device .mac-pro img {
+    filter:
+      drop-shadow(0 0 0.6px rgba(245, 247, 250, 0.95))
+      drop-shadow(0 0 1.5px rgba(226, 232, 240, 0.8))
+      drop-shadow(0 0 14px rgba(198, 210, 228, 0.45))
+      drop-shadow(0 22px 36px rgba(0, 0, 0, 0.55));
+  }
+}
+
+@media (max-width: 767px) and (prefers-color-scheme: dark) {
+  .hero-device .mac-pro img {
+    filter:
+      drop-shadow(0 0 0.6px rgba(245, 247, 250, 0.95))
+      drop-shadow(0 0 1.2px rgba(226, 232, 240, 0.85))
+      drop-shadow(0 0 9px rgba(198, 210, 228, 0.5))
+      drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
+  }
+}
