@@ -1,0 +1,101 @@
+/* ACC-20261216-0015. Unpublished confirmation page only.
+   Same white, light-locked checkout look as the payment step. No JS. */
+
+#confirm .ok {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #FFFFFF;
+  background: linear-gradient(140deg, #3B2088 0%, #5811FB 60%, #7A46FC 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 22px -10px rgba(88, 17, 251, 0.55);
+  margin-bottom: 18px;
+}
+#confirm .ok svg {
+  width: 28px;
+  height: 28px;
+}
+#confirm h2 {
+  color: #1D1D1F;
+}
+#confirm .next {
+  margin: 10px 0 0;
+  color: #3F3A34;
+  font-size: 16px;
+  line-height: 1.55;
+}
+#confirm .next a {
+  color: #3B2088;
+  font-weight: 600;
+}
+/* Existing checkout button treatment, as a link */
+#confirm a.btn.block,
+#confirm a.btn.block:visited {
+  display: flex;
+  width: 100%;
+  margin-top: 24px;
+  text-decoration: none;
+  color: #2A1868;
+}
+#confirm a.btn.block:focus-visible {
+  outline: 2px solid #5811FB;
+  outline-offset: 3px;
+}
+
+/* Third step on the stepper: done and current */
+.stepper .s.on.done .num {
+  background: #5811FB;
+  color: #FFFFFF;
+  border-color: #5811FB;
+}
+
+@media (max-width: 767px) {
+  .confirm-page .stepper,
+  .stepper {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .stepper .s {
+    gap: 6px;
+  }
+  #confirm .ok {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 14px;
+  }
+  #confirm .ok svg {
+    width: 24px;
+    height: 24px;
+  }
+  #confirm .next {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  #confirm,
+  .co #confirm.card {
+    background: rgba(255, 255, 255, 0.55) !important;
+    background-color: rgba(255, 255, 255, 0.55) !important;
+    color: #0B0B0C;
+  }
+  #confirm h2 {
+    color: #1D1D1F;
+  }
+  #confirm .next {
+    color: #3F3A34;
+  }
+  #confirm .next a {
+    color: #3B2088;
+  }
+  #confirm a.btn.block,
+  #confirm a.btn.block:visited {
+    color: #2A1868;
+  }
+  .stepper .s.on.done .num {
+    background: #5811FB;
+    color: #FFFFFF;
+    border-color: #5811FB;
+  }
+}
