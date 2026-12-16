@@ -99,3 +99,20 @@
     border-color: #5811FB;
   }
 }
+
+/* ACC-20261216-0027. One confirmation box only: no What's included card,
+   no membership price card. The box and the refund line are centered. */
+.co .grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.co .grid > div {
+  width: 100%;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.co .grid > div > .note {
+  text-align: center;
+  margin-top: 20px;
+  padding: 0 8px;
+}
