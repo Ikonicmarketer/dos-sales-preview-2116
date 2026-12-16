@@ -1,0 +1,155 @@
+/* ACC-20261215-2336. Checkout brand light/dark. Linked only from checkout-cards-a-fill.html.
+   Light page: ivory #FEF7EE, ink text #0B0B0C.
+   Dark page: ink #0B0B0C, ivory text #FEF7EE.
+   Light cards keep ink text in both appearances. */
+
+:root {
+  --ivory: #FEF7EE;
+  --ink: #0B0B0C;
+}
+@media (prefers-color-scheme: light) {
+  :root { --ivory: #FEF7EE; }
+}
+html, body {
+  background: #FEF7EE;
+  color: #0B0B0C;
+}
+header.bar {
+  background: rgba(254, 247, 238, 0.86);
+  color: #0B0B0C;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #0B0B0C;
+    --text: #FEF7EE;
+  }
+  html, body {
+    background: #0B0B0C;
+    color: #FEF7EE;
+  }
+  header.bar {
+    background: rgba(11, 11, 12, 0.86);
+    color: #FEF7EE;
+  }
+  .logo .l { display: none; }
+  .logo .d { display: block; }
+
+  /* Text that sits on the ink page */
+  .co .eyebrow,
+  .co .lede,
+  .stepper,
+  .stepper .s,
+  .stepper .s.on,
+  .note,
+  .legal,
+  .legal p {
+    color: #FEF7EE;
+  }
+  .co .eyebrow,
+  .co .lede,
+  .note,
+  .legal {
+    color: #D8D2C8;
+  }
+  .stepper .s .num {
+    color: #FEF7EE;
+    border-color: rgba(254, 247, 238, 0.45);
+  }
+  .stepper .s.on .num {
+    background: #FEF7EE;
+    color: #0B0B0C;
+    border-color: #FEF7EE;
+  }
+  .stepper .rule {
+    background: rgba(254, 247, 238, 0.28);
+  }
+
+  /* Light cards stay light, so their text stays ink */
+  #pay,
+  #pay h2,
+  #pay .field label,
+  #pay .assure,
+  #pay .assure li,
+  aside .inc-card,
+  aside .inc-card h3,
+  aside .inc-card .checks,
+  aside .inc-card .checks li,
+  aside .inc-card .when,
+  aside .inc-card .inc-more,
+  aside .summary,
+  .mbar {
+    color: #0B0B0C;
+  }
+  #pay,
+  aside .inc-card,
+  aside .summary,
+  .mbar {
+    background: rgba(254, 247, 238, 0.94);
+  }
+  .field input {
+    background: #FEF7EE;
+    color: #0B0B0C;
+    border-color: #8A847D;
+  }
+  .field input::placeholder {
+    color: #57534D;
+    opacity: 1;
+  }
+  aside .summary .eyebrow,
+  aside .summary .price > span,
+  aside .summary p.m,
+  aside .inc-card .when,
+  #pay .assure {
+    color: #3F3A34;
+  }
+  .note a,
+  .legal a {
+    color: #CDB8FF;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .co h1#h-checkout {
+    background: linear-gradient(100deg, #FEF7EE 0%, #FEF7EE 34%, #CDB8FF 58%, #B99BFF 78%, #A98CFF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .cards-fill .plan-sec h2,
+  .plan-sec h2 {
+    color: #FEF7EE;
+  }
+  .cards-fill .plan-sec .hint,
+  .plan-sec .hint {
+    color: #D8D2C8;
+  }
+  .inc-card,
+  .summary,
+  .mbar,
+  aside .inc-card,
+  aside .summary {
+    background: #FEF7EE !important;
+    background-color: #FEF7EE !important;
+  }
+  .inc-card,
+  .inc-card h3,
+  .inc-card .checks,
+  .inc-card .checks li,
+  .inc-card .inc-more,
+  .summary,
+  .summary h2,
+  .mbar {
+    color: #0B0B0C !important;
+  }
+  .inc-card .when,
+  .summary .eyebrow,
+  .summary .price > span,
+  .summary p.m {
+    color: #3F3A34 !important;
+  }
+  .inc-card .checks svg {
+    color: #0B0B0C;
+  }
+}
