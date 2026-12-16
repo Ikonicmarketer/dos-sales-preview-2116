@@ -1,0 +1,89 @@
+/* ACC-20261215-2353. Unpublished checkout review only.
+   Lock checkout to light mode on a white page, even when the device is dark.
+   Header and plan-card logos are on light areas: ink letters with the purple OS. */
+
+:root { color-scheme: light only; }
+html { color-scheme: light only; }
+
+html, body {
+  background: #FFFFFF !important;
+  color: #0B0B0C;
+}
+
+header.bar .logo .l,
+header.bar .logo .d,
+.cards-fill .plans .tile .brand .l {
+  display: block !important;
+}
+header.bar .logo .d,
+.cards-fill .plans .tile .brand .d {
+  display: none !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light only;
+    --ivory: #FFFFFF;
+    --ink: #0B0B0C;
+    --white: #FFFFFF;
+    --text: #0B0B0C;
+    --muted: #57534D;
+    --line: rgba(11,11,12,.12);
+    --line-strong: #8A847D;
+    --purple: #6332E0;
+    --accent: #7A46FC;
+    --on-purple: #FFFFFF;
+    --link: #6332E0;
+    --card: #FFFFFF;
+    --sel: #F1EBFF;
+    --photo: #ECE7E0;
+    --bar: rgba(254,247,238,.78);
+    --shadow: 0 1px 2px rgba(11,11,12,.04), 0 12px 32px -12px rgba(11,11,12,.14);
+  }
+  .stepper .s.on .num {
+    background: var(--text);
+    color: #FFFFFF;
+    border-color: var(--text);
+  }
+  .tile input:checked {
+    border-color: var(--text);
+    background: var(--text);
+  }
+}
+
+/* Match the light-appearance text colours when the device is dark. */
+@media (prefers-color-scheme: dark) {
+  .co .eyebrow,
+  .co .lede,
+  .note,
+  .legal,
+  .legal p {
+    color: #57534D;
+  }
+  .stepper {
+    color: #0B0B0C;
+  }
+  .cards-fill .plan-sec .hint,
+  .plan-sec .hint {
+    color: #4A3F66;
+  }
+  .stepper .s .num {
+    color: #0B0B0C;
+    border-color: #8A847D;
+  }
+  .stepper .s.on .num {
+    color: #FEF7EE;
+    background: #0B0B0C;
+    border-color: #0B0B0C;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .stepper .s,
+  .stepper .s.on {
+    color: #0B0B0C;
+  }
+  .stepper .rule {
+    background: rgba(11, 11, 12, 0.12);
+  }
+}

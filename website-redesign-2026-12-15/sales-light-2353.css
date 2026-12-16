@@ -1,0 +1,46 @@
+/* ACC-20261215-2353. Unpublished Texture B preview only.
+   Lock the page to its light appearance, even when the device is in dark appearance.
+   Header and footer are light areas, so both keep the ink-letter coloured wordmark. */
+
+:root { color-scheme: light only; }
+html { color-scheme: light only; }
+
+.logo .l { display: block !important; }
+.logo .d { display: none !important; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light only;
+    --bg:#FBFBFD; --bg-alt:#F5F5F7; --card:#FFFFFF;
+    --text:#1D1D1F; --muted:#6E6E73; --line:rgba(29,29,31,.12); --line-strong:#86868B;
+    --accent:#6332E0; --link:#6332E0; --sel:#F3EEFF; --photo:#ECECEF;
+    --ink-bg:#000000; --ink-line:rgba(245,245,247,.16); --ink-num:#6E6E73;
+    --bar:rgba(251,251,253,.8); --shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -20px rgba(0,0,0,.18);
+    --laptop-base:#D2D2D7; --laptop-edge:#A9A9AE;
+    --veil:rgba(251,251,253,.62);
+    --tint:#F2F2F5; --ui-card:#FFFFFF; --ui-soft:#F2F2F5; --ui-line:rgba(29,29,31,.10); --ui-bar:#D9D9DE; --hot:#6332E0;
+  }
+  .logo .l { display: block !important; }
+  .logo .d { display: none !important; }
+  .cmp { background: #1C1C1E; }
+  .row .shot { background: #111113; }
+  .org { background: #1C1C1E; }
+  .mac-pro img { filter: drop-shadow(0 22px 30px rgba(0,0,0,.30)); }
+  .w-foot { background: #f3f3f1; color: #1d1d1f; }
+}
+
+@media (max-width: 767px) and (prefers-color-scheme: dark) {
+  .mac-pro img { filter: drop-shadow(0 12px 16px rgba(0,0,0,.30)); }
+}
+
+@media (prefers-color-scheme: dark) {
+  #inside { background-color: #e9eaec; }
+  .w-why .cmp,
+  .w-why .org {
+    background: linear-gradient(180deg, rgba(44,44,48,.78), rgba(22,22,24,.88));
+  }
+  .plan {
+    box-shadow: 0 0 0 1px var(--line), inset 0 1px 0 rgba(255,255,255,.7), 0 16px 36px -28px rgba(0,0,0,.28);
+  }
+  .site main > section + section { border-top: 0; }
+}
